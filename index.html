@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Feliz Cumpleaños, Karla! 🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Lienzo de confeti y destellos -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- 🎵 MÚSICA DE FONDO (Cambia aquí el nombre o ruta de tu canción MP3) -->
+  <!-- Si el archivo no existe o está vacío, sonará la melodía de cumpleaños automáticamente -->
+  <audio id="bg-audio" loop src="musica-cumpleanos.mp3"></audio>
+
+  <!-- Reproductor de música flotante -->
+  <div class="music-player" id="music-player">
+    <button id="music-toggle" class="music-btn" aria-label="Reproducir o pausar música" title="Música de cumpleaños">
+      <span id="music-icon">🎵</span>
+    </button>
+    <div class="music-info">
+      <span class="music-title">Feliz Cumpleaños</span>
+      <input
+        type="range"
+        id="volume-slider"
+        min="0"
+        max="1"
+        step="0.05"
+        value="0.4"
+        aria-label="Control de volumen"
+      />
+    </div>
+  </div>
+
+  <!-- Navegación -->
+  <header class="navbar">
+    <a href="#inicio" class="logo">Para Karla 💖</a>
+    <nav class="nav-links" id="nav-links">
+      <a href="#mensajes">Mensajes</a>
+      <a href="#carruseles">Momentos</a>
+      <a href="#videos">Videos</a>
+      <a href="#galeria">Galería </a>
+    </nav>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">☰</button>
+  </header>
+
+  <!-- Portada (Foto 1) -->
+  <section id="inicio" class="hero">
+    <div class="hero-content reveal">
+      <p class="hero-subtitle">Un pequeño detalle hecho con mucho cariño</p>
+      <h1 class="hero-title">¡Feliz Cumpleaños, <span>Karla</span>!</h1>
+      <p class="hero-text">
+        Hoy celebramos tu vida, tu alegría y lo increíble que eres. Gracias por haber sido parte de mi camino y por haberme regalado tantos momentos inolvidables.
+      </p>
+      <div class="hero-actions">
+        <button id="confetti-btn" class="btn btn-primary">🎉 ¡Lanzar confeti!</button>
+        <a href="#mensajes" class="btn btn-secondary">Ver sorpresas ✨</a>
+      </div>
+    </div>
+    <div class="hero-media reveal">
+      <div class="hero-photo-frame">
+        <img src="imagenes/img 87.jpg" alt="Foto especial de Karla" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" />
+        <span class="fallback-label">🎂 Foto 1</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección de mensajes de aprecio (Fotos 2 a 13) -->
+  <section id="mensajes" class="section">
+    <div class="section-header reveal">
+      <h2>Palabras desde el corazón</h2>
+      <p>Cada mensaje guarda un agradecimiento sincero y un recuerdo especial junto a ti.</p>
+    </div>
+    <div class="messages-grid">
+      <article class="message-card reveal">
+        <div class="message-img-wrap">
+          <img src="imagenes/img 2.jpg" alt="Una luz en el camino" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" />
+          <span class="fallback-label">📸 Foto 2</span>
+        </div>
+        <div class="message-body">
+          <span class="message-tag">Gracias por tu amistad</span>
+          <h3>Una luz en el camino</h3>
+          <p>Gracias por aparecer en mi vida y haber hecho que los días comunes se sientan mucho más bonitos.</p>
+        </div>
+      </article>
+
+      <article class="message-card reveal">
+        <div class="message-img-wrap">
+          <img src="imagenes/img 3.jpg" alt="Siempre dispuesta a ayudar" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" />
+          <span class="fallback-label">📸 Foto 3</span>
+        </div>
+        <div class="message-body">
+          <span class="message-tag">Tu gran corazón</span>
+          <h3>Siempre dispuesta a ayudar</h3>
+          <p>Admiro muchísimo la forma en que tratas a las personas, con nobleza, empatía y sinceridad.</p>
+        </div>
+      </article>
+
+      <article class="message-card reveal">
+        <div class="message-img-wrap">
+          <img src="imagenes/img 4.jpg" alt="Momentos que no olvido" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" />
+          <span class="fallback-label">📸 Foto 4</span>
+        </div>
+        <div class="message-body">
+          <span class="message-tag">Risas infinitas</span>
+          <h3>Momentos que no olvido</h3>
+          <p>Cada charla y cada broma contigo se han convertido en recuerdos que guardo con mucho cariño.</p>
+        </div>
+      </article>
+
+      <article class="message-card reveal">
+        <div class="message-img-wrap">
+          <img src="imagenes/img 5.jpg" alt="Alegría contagiosa" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" />
+          <span class="fallback-label">📸 Foto 5</span>
+        </div>
+        <div class="message-body">
+          <span class="message-tag">Tu energía</span>
+          <h3>Alegría contagiosa</h3>
+          <p>Tienes ese don especial de sacar una sonrisa incluso en los días más complicados.</p>
+        </div>
+      </article>
+
+      <article class="message-card reveal">
+        <div class="message-img-wrap">
+          <img src="imagenes/img 6.jpg" alt="Una persona increíble" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" />
+          <span class="fallback-label">📸 Foto 6</span>
+        </div>
+        <div class="message-body">
+          <span class="message-tag">Admiración</span>
+          <h3>Una persona increíble</h3>
+          <p>Nunca dejes de creer en lo mucho que vales y en todo lo grande que puedes lograr.</p>
+        </div>
+      </article>
+
+      <article class="message-card reveal">
+        <div class="message-img-wrap">
+          <img src="imagenes/img 7.jpg" alt="Gracias por escucharme" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" />
+          <span class="fallback-label">📸 Foto 7</span>
+        </div>
+        <div class="message-body">
+          <span class="message-tag">Complicidad</span>
+          <h3>Gracias por escucharme</h3>
+          <p>Saber que siempre contaba contigo y que siempre me entendias es un regalo que aprecio demasiado.</p>
+        </div>
+      </article>
+
+      <article class="message-card reveal">
+        <div class="message-img-wrap">
+          <img src="imagenes/img 8.jpg" alt="Única e irremplazable" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" />
+          <span class="fallback-label">📸 Foto 8</span>
+        </div>
+        <div class="message-body">
+          <span class="message-tag">Tu esencia</span>
+          <h3>Única e irremplazable</h3>
+          <p>El mundo es un lugar más bonito simplemente porque tú estás en él.</p>
+        </div>
+      </article>
+
+      <article class="message-card reveal">
+        <div class="message-img-wrap">
+          <img src="imagenes/img 9.jpg" alt="Que se cumpla todo" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" />
+          <span class="fallback-label">📸 Foto 9</span>
+        </div>
+        <div class="message-body">
+          <span class="message-tag">Nuevos sueños</span>
+          <h3>Que se cumpla todo</h3>
+          <p>Te deseo metas alcanzadas, viajes soñados y muchísima felicidad en cada paso que des.</p>
+        </div>
+      </article>
+
+      <article class="message-card reveal">
+        <div class="message-img-wrap">
+          <img src="imagenes/img 1.jpg" alt="Por ser parte de mi vida" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" />
+          <span class="fallback-label">📸 Foto 10</span>
+        </div>
+        <div class="message-body">
+          <span class="message-tag">Gratitud</span>
+          <h3>Por ser parte de mi vida</h3>
+          <p>Gracias por el tiempo, la paciencia y los detalles tan lindos que siempre has tenido.</p>
+        </div>
+      </article>
+
+      <article class="message-card reveal">
+        <div class="message-img-wrap">
+          <img src="imagenes/img 10.jpg" alt="Tu fuerza y constancia" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" />
+          <span class="fallback-label">📸 Foto 11</span>
+        </div>
+        <div class="message-body">
+          <span class="message-tag">Inspiración</span>
+          <h3>Tu fuerza y constancia</h3>
+          <p>Me inspira ver cómo enfrentas cada reto con valentía y siempre sales adelante.</p>
+        </div>
+      </article>
+
+      <article class="message-card reveal">
+        <div class="message-img-wrap">
+          <img src="imagenes/img 11.jpg" alt="Tu mejor año empieza hoy" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" />
+          <span class="fallback-label">📸 Foto 12</span>
+        </div>
+        <div class="message-body">
+          <span class="message-tag">Felicidad</span>
+          <h3>Tu mejor año empieza hoy</h3>
+          <p>Que nunca te falten motivos para celebrar, reír fuerte y disfrutar la vida al máximo.</p>
+        </div>
+      </article>
+
+      <article class="message-card reveal">
+        <div class="message-img-wrap">
+          <img src="imagenes/img 12.jpg" alt="Siempre te desearé lo mejor" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" />
+          <span class="fallback-label">📸 Foto 13</span>
+        </div>
+        <div class="message-body">
+          <span class="message-tag">¡Feliz cumple!</span>
+          <h3>Siempre te desearé lo mejor</h3>
+          <p>Hoy brindo por ti, por tu amistad tan bonita y por todos los años maravillosos que vienen.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Sección de carruseles interactivos (Fotos 14 a 49) -->
+  <section id="carruseles" class="section section-alt">
+    <div class="section-header reveal">
+      <h2>Carruseles de recuerdos</h2>
+      <p>Desliza o usa las flechas para revivir estos momentos tan lindos.</p>
+    </div>
+    <div class="carousels-container">
+      <!-- Carrusel 1: Fotos 14 a 25 -->
+      <div class="carousel-block reveal">
+        <h3>Sonrisas que iluminan</h3>
+        <p class="carousel-desc">Esos instantes donde la alegría fue la protagonista.</p>
+        <div class="carousel-wrapper">
+          <div class="carousel-track">
+            <div class="carousel-slide"><img src="imagenes/img 13.jpg" alt="Recuerdo 14" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">✨ Foto 14</span></div>
+            <div class="carousel-slide"><img src="imagenes/img 14.jpg" alt="Recuerdo 15" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">✨ Foto 15</span></div>
+            <div class="carousel-slide"><img src="imagenes/img 15.jpg" alt="Recuerdo 16" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">✨ Foto 16</span></div>
+            <div class="carousel-slide"><img src="imagenes/img 16.jpg" alt="Recuerdo 17" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">✨ Foto 17</span></div>
+            <div class="carousel-slide"><img src="imagenes/img 17.jpg" alt="Recuerdo 18" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">✨ Foto 18</span></div>
+            <div class="carousel-slide"><img src="imagenes/img 18.jpg" alt="Recuerdo 19" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">✨ Foto 19</span></div>
+            <div class="carousel-slide"><img src="imagenes/img 19.jpg" alt="Recuerdo 20" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">✨ Foto 20</span></div>
+            <div class="carousel-slide"><img src="imagenes/img 20.jpg" alt="Recuerdo 21" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">✨ Foto 21</span></div>
+            <div class="carousel-slide"><img src="imagenes/img 21.jpg" alt="Recuerdo 22" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">✨ Foto 22</span></div>
+            <div class="carousel-slide"><img src="imagenes/img 22.jpg" alt="Recuerdo 23" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">✨ Foto 23</span></div>
+            <div class="carousel-slide"><img src="imagenes/img 23.jpg" alt="Recuerdo 24" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">✨ Foto 24</span></div>
+            <div class="carousel-slide"><img src="imagenes/img 24.jpg" alt="Recuerdo 25" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">✨ Foto 25</span></div>
+          </div>
+          <button class="carousel-btn prev" aria-label="Anterior">&#10094;</button>
+          <button class="carousel-btn next" aria-label="Siguiente">&#10095;</button>
+        </div>
+      </div>
+
+      <!-- Carrusel 2: Fotos 26 a 37 -->
+      <div class="carousel-block reveal">
+        <h3>Aventuras y buenos momentos</h3>
+        <p class="carousel-desc">Recuerdos que siempre nos hacen volver a sonreír.</p>
+        <div class="carousel-wrapper">
+          <div class="carousel-track">
+            <div class="carousel-slide"><img src="imagenes/img 25.jpg" alt="Recuerdo 26" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">✨ Foto 26</span></div>
+            <div class="carousel-slide"><img src="imagenes/img 26.jpg" alt="Recuerdo 27" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">✨ Foto 27</span></div>
+            <div class="carousel-slide"><img src="imagenes/img 27.jpg" alt="Recuerdo 28" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">✨ Foto 28</span></div>
+            <div class="carousel-slide"><img src="imagenes/img 28.jpg" alt="Recuerdo 29" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">✨ Foto 29</span></div>
+            <div class="carousel-slide"><img src="imagenes/img 29.jpg" alt="Recuerdo 30" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">✨ Foto 30</span></div>
+            <div class="carousel-slide"><img src="imagenes/img 30.jpg" alt="Recuerdo 31" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">✨ Foto 31</span></div>
+            <div class="carousel-slide"><img src="imagenes/img 31.jpg" alt="Recuerdo 32" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">✨ Foto 32</span></div>
+            <div class="carousel-slide"><img src="imagenes/img 32.jpg" alt="Recuerdo 33" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">✨ Foto 33</span></div>
+            <div class="carousel-slide"><img src="imagenes/img 33.jpg" alt="Recuerdo 34" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">✨ Foto 34</span></div>
+            <div class="carousel-slide"><img src="imagenes/img 34.jpg" alt="Recuerdo 35" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">✨ Foto 35</span></div>
+            <div class="carousel-slide"><img src="imagenes/img 35.jpg" alt="Recuerdo 36" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">✨ Foto 36</span></div>
+            <div class="carousel-slide"><img src="imagenes/img 36.jpg" alt="Recuerdo 37" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">✨ Foto 37</span></div>
+          </div>
+          <button class="carousel-btn prev" aria-label="Anterior">&#10094;</button>
+          <button class="carousel-btn next" aria-label="Siguiente">&#10095;</button>
+        </div>
+      </div>
+
+      <!-- Carrusel 3: Fotos 38 a 49 -->
+      <div class="carousel-block reveal">
+        <h3>Por muchos momentos más</h3>
+        <p class="carousel-desc">Un repaso por todo lo bonito que hemos compartido.</p>
+        <div class="carousel-wrapper">
+          <div class="carousel-track">
+            <div class="carousel-slide"><img src="imagenes/img 37.jpg" alt="Recuerdo 38" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">✨ Foto 38</span></div>
+            <div class="carousel-slide"><img src="imagenes/img 38.jpg" alt="Recuerdo 39" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">✨ Foto 39</span></div>
+            <div class="carousel-slide"><img src="imagenes/img 39.jpg" alt="Recuerdo 40" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">✨ Foto 40</span></div>
+            <div class="carousel-slide"><img src="imagenes/img 40.jpg" alt="Recuerdo 41" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">✨ Foto 41</span></div>
+            <div class="carousel-slide"><img src="imagenes/img 41.jpg" alt="Recuerdo 42" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">✨ Foto 42</span></div>
+            <div class="carousel-slide"><img src="imagenes/img 42.jpg" alt="Recuerdo 43" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">✨ Foto 43</span></div>
+            <div class="carousel-slide"><img src="imagenes/img 43.jpg" alt="Recuerdo 44" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">✨ Foto 44</span></div>
+            <div class="carousel-slide"><img src="imagenes/img 44.jpg" alt="Recuerdo 45" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">✨ Foto 45</span></div>
+            <div class="carousel-slide"><img src="imagenes/img 45.jpg" alt="Recuerdo 46" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">✨ Foto 46</span></div>
+            <div class="carousel-slide"><img src="imagenes/img 46.jpg" alt="Recuerdo 47" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">✨ Foto 47</span></div>
+            <div class="carousel-slide"><img src="imagenes/img 47.jpg" alt="Recuerdo 48" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">✨ Foto 48</span></div>
+            <div class="carousel-slide"><img src="imagenes/img 48.jpg" alt="Recuerdo 49" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">✨ Foto 49</span></div>
+          </div>
+          <button class="carousel-btn prev" aria-label="Anterior">&#10094;</button>
+          <button class="carousel-btn next" aria-label="Siguiente">&#10095;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección de videos (11 videos editables) -->
+  <section id="videos" class="section">
+    <div class="section-header reveal">
+      <h2>tus momentos de locura en video</h2>
+      <p>11 pequeños recuerdos en movimiento llenos de risas y buena energía.</p>
+    </div>
+    <div class="videos-grid">
+      <article class="video-card reveal"><video controls preload="metadata" src="videos/vid 1.mp4"></video><div class="video-info"><h3>Momento en video #1</h3><p>Un recuerdo inolvidable.</p></div></article>
+      <article class="video-card reveal"><video controls preload="metadata" src="videos/vid 2.mp4"></video><div class="video-info"><h3>Momento en video #2</h3><p>Un recuerdo inolvidable.</p></div></article>
+      <article class="video-card reveal"><video controls preload="metadata" src="videos/vid 3.mp4"></video><div class="video-info"><h3>Momento en video #3</h3><p>Un recuerdo inolvidable.</p></div></article>
+      <article class="video-card reveal"><video controls preload="metadata" src="videos/vid 4.mp4"></video><div class="video-info"><h3>Momento en video #4</h3><p>Un recuerdo inolvidable.</p></div></article>
+      <article class="video-card reveal"><video controls preload="metadata" src="videos/vid 5.mp4"></video><div class="video-info"><h3>Momento en video #5</h3><p>Un recuerdo inolvidable.</p></div></article>
+      <article class="video-card reveal"><video controls preload="metadata" src="videos/vid 6.mp4"></video><div class="video-info"><h3>Momento en video #6</h3><p>Un recuerdo inolvidable.</p></div></article>
+      <article class="video-card reveal"><video controls preload="metadata" src="videos/vid 7.mp4"></video><div class="video-info"><h3>Momento en video #7</h3><p>Un recuerdo inolvidable.</p></div></article>
+      <article class="video-card reveal"><video controls preload="metadata" src="videos/vid 8.mp4"></video><div class="video-info"><h3>Momento en video #8</h3><p>Un recuerdo inolvidable.</p></div></article>
+      <article class="video-card reveal"><video controls preload="metadata" src="videos/vid 9.mp4"></video><div class="video-info"><h3>Momento en video #9</h3><p>Un recuerdo inolvidable.</p></div></article>
+      <article class="video-card reveal"><video controls preload="metadata" src="videos/vid 10.mp4"></video><div class="video-info"><h3>Momento en video #10</h3><p>Un recuerdo inolvidable.</p></div></article>
+      <article class="video-card reveal"><video controls preload="metadata" src="videos/vid 11.mp4"></video><div class="video-info"><h3>Momento en video #11</h3><p>Un recuerdo inolvidable.</p></div></article>
+    </div>
+  </section>
+
+  <!-- Galería de tesoros (Fotos 50 a 87) -->
+  <section id="galeria" class="section section-alt">
+    <div class="section-header reveal">
+      <h2>Galería de tesoros</h2>
+      <p>Haz clic en cualquier foto para verla en grande y navegar por todas las  imágenes.</p>
+    </div>
+    <div class="gallery-grid" id="gallery-grid">
+      <div class="gallery-item"><img src="imagenes/img 49.jpg" alt="Recuerdo 50" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 50</span></div>
+      <div class="gallery-item"><img src="imagenes/img 50.jpg" alt="Recuerdo 51" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 51</span></div>
+      <div class="gallery-item"><img src="imagenes/img 51.jpg" alt="Recuerdo 52" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 52</span></div>
+      <div class="gallery-item"><img src="imagenes/img 52.jpg" alt="Recuerdo 53" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 53</span></div>
+      <div class="gallery-item"><img src="imagenes/img 53.jpg" alt="Recuerdo 54" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 54</span></div>
+      <div class="gallery-item"><img src="imagenes/img 54.jpg" alt="Recuerdo 55" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 55</span></div>
+      <div class="gallery-item"><img src="imagenes/img 55.jpg" alt="Recuerdo 56" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 56</span></div>
+      <div class="gallery-item"><img src="imagenes/img 56.jpg" alt="Recuerdo 57" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 57</span></div>
+      <div class="gallery-item"><img src="imagenes/img 57.jpg" alt="Recuerdo 58" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 58</span></div>
+      <div class="gallery-item"><img src="imagenes/img 58.jpg" alt="Recuerdo 59" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 59</span></div>
+      <div class="gallery-item"><img src="imagenes/img 59.jpg" alt="Recuerdo 60" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 60</span></div>
+      <div class="gallery-item"><img src="imagenes/img 60.jpg" alt="Recuerdo 61" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 61</span></div>
+      <div class="gallery-item"><img src="imagenes/img 61.jpg" alt="Recuerdo 62" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 62</span></div>
+      <div class="gallery-item"><img src="imagenes/img 62.jpg" alt="Recuerdo 63" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 63</span></div>
+      <div class="gallery-item"><img src="imagenes/img 63.jpg" alt="Recuerdo 64" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 64</span></div>
+      <div class="gallery-item"><img src="imagenes/img 64.jpg" alt="Recuerdo 65" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 65</span></div>
+      <div class="gallery-item"><img src="imagenes/img 65.jpg" alt="Recuerdo 66" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 66</span></div>
+      <div class="gallery-item"><img src="imagenes/img 66.jpg" alt="Recuerdo 67" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 67</span></div>
+      <div class="gallery-item"><img src="imagenes/img 67.jpg" alt="Recuerdo 68" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 68</span></div>
+      <div class="gallery-item"><img src="imagenes/img 68.jpg" alt="Recuerdo 69" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 69</span></div>
+      <div class="gallery-item"><img src="imagenes/img 69.jpg" alt="Recuerdo 70" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 70</span></div>
+      <div class="gallery-item"><img src="imagenes/img 70.jpg" alt="Recuerdo 71" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 71</span></div>
+      <div class="gallery-item"><img src="imagenes/img 71.jpg" alt="Recuerdo 72" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 72</span></div>
+      <div class="gallery-item"><img src="imagenes/img 72.jpg" alt="Recuerdo 73" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 73</span></div>
+      <div class="gallery-item"><img src="imagenes/img 73.jpg" alt="Recuerdo 74" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 74</span></div>
+      <div class="gallery-item"><img src="imagenes/img 74.jpg" alt="Recuerdo 75" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 75</span></div>
+      <div class="gallery-item"><img src="imagenes/img 75.jpg" alt="Recuerdo 76" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 76</span></div>
+      <div class="gallery-item"><img src="imagenes/img 76.jpg" alt="Recuerdo 77" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 77</span></div>
+      <div class="gallery-item"><img src="imagenes/img 77.jpg" alt="Recuerdo 78" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 78</span></div>
+      <div class="gallery-item"><img src="imagenes/img 78.jpg" alt="Recuerdo 79" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 79</span></div>
+      <div class="gallery-item"><img src="imagenes/img 79.jpg" alt="Recuerdo 80" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 80</span></div>
+      <div class="gallery-item"><img src="imagenes/img 80.jpg" alt="Recuerdo 81" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 81</span></div>
+      <div class="gallery-item"><img src="imagenes/img 81.jpg" alt="Recuerdo 82" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 82</span></div>
+      <div class="gallery-item"><img src="imagenes/img 82.jpg" alt="Recuerdo 83" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 83</span></div>
+      <div class="gallery-item"><img src="imagenes/img 83.jpg" alt="Recuerdo 84" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 84</span></div>
+      <div class="gallery-item"><img src="imagenes/img 84.jpg" alt="Recuerdo 85" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 85</span></div>
+      <div class="gallery-item"><img src="imagenes/img 85.jpg" alt="Recuerdo 86" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 86</span></div>
+      <div class="gallery-item"><img src="imagenes/img 86.jpg" alt="Recuerdo 87" loading="lazy" data-lightbox onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback');" /><span class="fallback-label">💖 Foto 87</span></div>
+    </div>
+  </section>
+
+  <!-- Cierre emotivo -->
+  <footer class="footer">
+    <div class="footer-content reveal">
+      <h2>Gracias por existir, Karlita 💕</h2>
+      <p>
+        Que este nuevo año de vida te traiga muchísima salud, paz, éxitos y motivos para sonreír todos los días. ¡Te mereces lo mejor del mundo!
+      </p>
+      <button id="footer-confetti-btn" class="btn btn-primary">🥂 ¡Brindar con confeti!</button>
+      <p class="footer-sign">Con todo mi aprecio, hoy y siempre.</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Cerrar">&times;</button>
+    <button class="lightbox-nav prev" id="lightbox-prev" aria-label="Anterior">&#10094;</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="Vista ampliada" />
+      <p id="lightbox-caption"></p>
+    </div>
+    <button class="lightbox-nav next" id="lightbox-next" aria-label="Siguiente">&#10095;</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
